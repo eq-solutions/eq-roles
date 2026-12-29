@@ -3,6 +3,21 @@
 All notable changes to `@eq-solutions/roles` are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## [3.8.0] - 2026-12-29
+
+### Added
+- **`tender.view`** (View tenders, new `tender` module; manager and supervisor by default).
+
+### Changed
+- **`tender:view` now needs `tender.view`** instead of being open to every role (`perm: null`). Employees, apprentices, labour hire and subcontractors stop seeing tenders in any app that reads the resource map, once that app takes this version. No resource row is ungated any more.
+
+### Fixed
+- The Supervisor description said supervisors confirm imports and see cost, margin and rates. It also said they manage workers, which is manager only. The description now matches the permissions. The README example said the same about `intake.commit`. No access changed by this.
+
+### Why (Royce Milmlow, 2026-12-29)
+- The tender list carries estimated values. Options were managers and supervisors, managers only, or leave it open to everyone; Royce chose managers and supervisors. Closes #40.
+- Consumer follow-up: eq-shell must take this version and gate its tender page in the same release. Shell's server check follows the map by itself; its page does not.
+
 ## [3.7.0] - 2026-11-21
 
 ### Added
