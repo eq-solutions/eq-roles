@@ -414,9 +414,9 @@ test('canAccessResource: gated pair follows the underlying permission exactly', 
   assert.equal(canAccessResource('employee', 'customer', 'view'), true);
 });
 
-test('canAccessResource: explicit null-perm pair is always true regardless of role', () => {
+test('canAccessResource: tenders are for managers and supervisors only (eq-roles#40)', () => {
   for (const role of ROLE_KEYS) {
-    assert.equal(canAccessResource(role, 'tender', 'view'), true, `tender:view must be true for ${role}`);
+    assert.equal(canAccessResource(role, 'tender', 'view'), role === 'manager' || role === 'supervisor', `tender:view for ${role}`);
   }
 });
 
@@ -452,8 +452,8 @@ test('permKeyForResource: gated pair returns the exact perm key from RESOURCE_PE
   assert.equal(permKeyForResource('timesheet', 'view'), 'field.view_hours');
 });
 
-test('permKeyForResource: explicit null-perm pair returns null, not undefined', () => {
-  assert.equal(permKeyForResource('tender', 'view'), null);
+test('permKeyForResource: tender:view names tender.view, so consumers gate it', () => {
+  assert.equal(permKeyForResource('tender', 'view'), 'tender.view');
 });
 
 test('permKeyForResource: unmodeled resource/action pair returns undefined, distinct from an explicit null row', () => {

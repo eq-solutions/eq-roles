@@ -1,6 +1,6 @@
 {
   "name": "@eq-solutions/roles",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "private": false,
   "license": "UNLICENSED",
   "author": "CDC Solutions Pty Ltd",
@@ -83,6 +83,10 @@
     "./staff": {
       "types": "./roles/staff.ts",
       "default": "./roles/staff.js"
+    },
+    "./tender": {
+      "types": "./roles/tender.ts",
+      "default": "./roles/tender.js"
     }
   },
   "files": [

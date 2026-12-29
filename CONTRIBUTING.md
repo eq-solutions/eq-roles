@@ -36,4 +36,4 @@ Tests enforce this.
 
 - Missing resource/action → fail-closed (`canAccessResource` false).
 - Explicit `perm: null` → fail-open (always true). Document every null row
-  (see `$resourcePermissions` and open issues such as #40 for `tender`).
+  in `$resourcePermissions`. There are none today.
